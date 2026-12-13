@@ -15,8 +15,8 @@
         <argLine>-Dfile.encoding=UTF-8</argLine>
         <sonar.junit.reportPaths>target/surefire-reports,target/failsafe-reports</sonar.junit.reportPaths>
 
-        <spring-boot.version>3.1.2</spring-boot.version>
-        <slf4j.version>2.0.7</slf4j.version>
+        <spring-boot.version>3.5.16</spring-boot.version>
+        <slf4j.version>2.0.17</slf4j.version>
         <testcontainers-java.version>1.19.3</testcontainers-java.version>
 
         <java.version>17</java.version>
@@ -71,12 +71,12 @@
             <dependency>
                 <groupId>com.github.spullara.mustache.java</groupId>
                 <artifactId>compiler</artifactId>
-                <version>0.9.10</version>
+                <version>0.9.14</version>
             </dependency>
             <dependency>
                 <groupId>commons-io</groupId>
                 <artifactId>commons-io</artifactId>
-                <version>2.14.0</version>
+                <version>2.22.0</version>
             </dependency>
             <dependency>
                 <groupId>com.vladsch.flexmark</groupId>
@@ -91,17 +91,22 @@
             <dependency>
                 <groupId>org.asciidoctor</groupId>
                 <artifactId>asciidoctorj</artifactId>
-                <version>2.5.10</version>
+                <version>3.0.1</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jruby</groupId>
+                <artifactId>jruby</artifactId>
+                <version>9.4.16.0</version>
             </dependency>
             <dependency>
                 <groupId>org.json</groupId>
                 <artifactId>json</artifactId>
-                <version>20231013</version>
+                <version>20260814</version>
             </dependency>
             <dependency>
                 <groupId>org.mockito</groupId>
                 <artifactId>mockito-core</artifactId>
-                <version>5.3.1</version>
+                <version>5.24.0</version>
                 <scope>test</scope>
             </dependency>
             <dependency>
@@ -168,12 +173,12 @@
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
-            <version>1.4.12</version>
+            <version>1.5.38</version>
         </dependency>
         <dependency>
             <groupId>org.fusesource.jansi</groupId>
             <artifactId>jansi</artifactId>
-            <version>2.4.0</version>
+            <version>2.4.3</version>
         </dependency>
         <dependency>
             <groupId>org.hamcrest</groupId>
@@ -216,7 +221,7 @@
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <version>2.2.220</version>
+            <version>2.5.250</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -233,7 +238,7 @@
         <dependency>
             <groupId>net.java.dev.jna</groupId>
             <artifactId>jna</artifactId>
-            <version>5.7.0</version>
+            <version>5.19.1</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -323,7 +328,7 @@
         <dependency>
             <groupId>org.xmlunit</groupId>
             <artifactId>xmlunit-core</artifactId>
-            <version>2.10.0</version>
+            <version>2.14.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
