@@ -79,6 +79,8 @@ public class MustacheCompiler {
         pageScope.put("paginationEnabled", htmlConfig.isPaginationEnabled());
         pageScope.put("displayNumRows", htmlConfig.isNumRowsEnabled());
         pageScope.put("dataTableConfig", dataTableConfig.getPageScopeMap());
+        // Escapes database text for use inside a JavaScript string literal (e.g. the DataTables data of columns.html)
+        pageScope.put("jsString", (Function<String,String>) s -> new JsStringLiteral(s).value());
         pageScope.put("markup", (Function<String,String>) md -> htmlConfig.markupProcessor(md, getRootPath(pageData.getDepth())).value());
         pageScope.putAll(pageData.getScope());
 

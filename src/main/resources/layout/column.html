@@ -39,18 +39,18 @@
                     var tableData = [
 {{#columns}}
     {
-        "tableName": "{{{value.column.table.name}}}",
+        "tableName": "{{#jsString}}{{{value.column.table.name}}}{{/jsString}}",
         "tableFileName": "{{#toFileName}}{{{value.column.table.name}}}{{/toFileName}}",
         "tableType": "{{{value.column.table.type}}}",
         "keyClass": "{{{value.keyClass}}}",
         "keyTitle": "{{{value.keyTitle}}}",
-        "name": "{{{value.keyIcon}}}{{{value.column.name}}}",
-        "type": "{{{value.column.typeName}}}",
+        "name": "{{#jsString}}{{{value.keyIcon}}}{{{value.column.name}}}{{/jsString}}",
+        "type": "{{#jsString}}{{{value.column.typeName}}}{{/jsString}}",
         "length": {{{value.column.length}}},
         "nullable": "{{{value.nullable}}}",
         "autoUpdated": "{{{value.autoUpdated}}}",
-        "defaultValue": "{{{value.defaultValue}}}",
-        "comments": "{{#markup}}{{{value.comments}}}{{/markup}}"
+        "defaultValue": "{{#jsString}}{{{value.defaultValue}}}{{/jsString}}",
+        "comments": "{{#jsString}}{{#markup}}{{{value.comments}}}{{/markup}}{{/jsString}}"
     }{{^last}},{{/last}}
     {{/columns}}
 ];

@@ -1,11 +1,11 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>org.schemaspy</groupId>
+    <groupId>at.ganzleicht.schemaspy</groupId>
     <artifactId>schemaspy</artifactId>
     <packaging>jar</packaging>
     <name>SchemaSpy</name>
-    <version>7.0.3-SNAPSHOT</version>
-    <url>http://schemaspy.org</url>
+    <version>7.0.3-gl.1</version>
+    <url>http://github.com/rjahn/schemaspy</url>
     <description>SchemaSpy generates HTML and PNG-based entity relationship diagrams from JDBC-enabled databases.
     </description>
     <inceptionYear>2016</inceptionYear>
@@ -35,21 +35,11 @@
         </license>
     </licenses>
     <scm>
-        <url>https://github.com/schemaspy/schemaspy</url>
-        <connection>scm:git:https://github.com/schemaspy/schemaspy.git</connection>
-        <developerConnection>scm:git:https://github.com/schemaspy/schemaspy.git</developerConnection>
+        <url>https://github.com/rjahn/schemaspy</url>
+        <connection>scm:git:https://github.com/rjahn/schemaspy.git</connection>
+        <developerConnection>scm:git:https://github.com/rjahn/schemaspy.git</developerConnection>
         <tag>HEAD</tag>
     </scm>
-    <distributionManagement>
-        <snapshotRepository>
-            <id>ossrh</id>
-            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-        </snapshotRepository>
-        <repository>
-            <id>ossrh</id>
-            <url>https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/</url>
-        </repository>
-    </distributionManagement>
     <developers>
         <developer>
             <id>rafalkasa</id>
@@ -64,6 +54,10 @@
             <email>nils.petzall@gmail.com</email>
             <organization>SchemaSpy</organization>
             <organizationUrl>https://schemaspy.org/</organizationUrl>
+        </developer>
+        <developer>
+            <id>rjahn</id>
+            <name>René Jahn</name>
         </developer>
     </developers>
     <dependencyManagement>
@@ -112,7 +106,7 @@
             <dependency>
                 <groupId>org.assertj</groupId>
                 <artifactId>assertj-core</artifactId>
-                <version>3.24.2</version>
+                <version>3.24.7</version>
                 <scope>test</scope>
             </dependency>
             <dependency>
@@ -280,7 +274,7 @@
         <dependency>
             <groupId>org.mariadb.jdbc</groupId>
             <artifactId>mariadb-java-client</artifactId>
-            <version>2.2.6</version>
+            <version>3.5.11</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -304,7 +298,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <version>42.7.2</version>
+            <version>42.7.15</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -532,17 +526,6 @@
                 </executions>
             </plugin>
             <plugin>
-                <groupId>org.sonatype.plugins</groupId>
-                <artifactId>nexus-staging-maven-plugin</artifactId>
-                <version>1.6.13</version>
-                <extensions>true</extensions>
-                <configuration>
-                    <serverId>ossrh</serverId>
-                    <nexusUrl>https://ossrh-staging-api.central.sonatype.com/service/local/</nexusUrl>
-                    <autoReleaseAfterClose>true</autoReleaseAfterClose>
-                </configuration>
-            </plugin>
-            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-release-plugin</artifactId>
                 <version>3.0.0</version>
@@ -579,6 +562,17 @@
                         </executions>
                     </plugin>
                     <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.12.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <autoPublish>false</autoPublish>
+                            <waitUntil>published</waitUntil>
+                        </configuration>
+                    </plugin>                    
+                    <plugin>
                         <artifactId>maven-javadoc-plugin</artifactId>
                         <executions>
                             <execution>
@@ -599,7 +593,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>
-                        <version>3.0.1</version>
+                        <version>3.2.8</version>
                         <executions>
                             <execution>
                                 <id>sign-artifacts</id>
