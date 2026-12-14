@@ -50,6 +50,13 @@ public final class DotConfigHeader implements Header {
         if (!rankdirbug) {
             header.append("    rankdir=\"RL\"");
         }
+        
+        String splines = runtimeDotConfig.getSplines();
+        
+        if (splines != null && !splines.isBlank()) {
+        	header.append("    splines=\"" + splines +"\"");
+        }
+        
         header.append("    bgcolor=\"" + runtimeDotConfig.styleSheet().getBodyBackground() + "\"");
         if (showLabel) {
             if (rankdirbug) {
@@ -59,8 +66,9 @@ public final class DotConfigHeader implements Header {
             }
             header.append("    labeljust=\"l\"");
         }
-        header.append("    nodesep=\"0.18\"");
-        header.append("    ranksep=\"0.46\"");
+        header.append("    nodesep=\"0.5\"");
+        header.append("    ranksep=\"1.1\"");
+        header.append("    concentrate=\"true\"");
         header.append("    fontname=\"" + runtimeDotConfig.getFont() + "\"");
         header.append("    fontsize=\"" + runtimeDotConfig.getFontSize() + "\"");
         header.append("    packmode=\"graph\"");

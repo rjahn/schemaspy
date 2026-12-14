@@ -24,6 +24,15 @@
  */
 package org.schemaspy.output.dot.schemaspy;
 
+import java.io.UnsupportedEncodingException;
+import java.lang.invoke.MethodHandles;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashSet;
+import java.util.Objects;
+import java.util.Set;
+
+import org.schemaspy.SimpleRuntimeDotConfig;
 import org.schemaspy.model.Table;
 import org.schemaspy.model.TableColumn;
 import org.schemaspy.model.TableIndex;
@@ -36,14 +45,6 @@ import org.schemaspy.util.naming.NameFromString;
 import org.schemaspy.util.naming.SanitizedFileName;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.io.UnsupportedEncodingException;
-import java.lang.invoke.MethodHandles;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
-import java.util.LinkedHashSet;
-import java.util.Objects;
-import java.util.Set;
 
 /**
  * @author John Currier
@@ -210,7 +211,13 @@ public class DotNode implements Node {
         buf.append(Html.TD_END);
 
         if (config.showColumnDetails) {
-            buf.append("<TD PORT=\"");
+            buf.append("<TD");
+            
+            if (SimpleRuntimeDotConfig.VERSION_VIZ3JS.equals(runtimeDotConfig.getVersion())) {
+            	buf.append(" COLSPAN=\"2\"");	
+            }
+            
+            buf.append(" PORT=\"");
             buf.append(escapeHtml(column.getName()));
             buf.append(".type\" ALIGN=\"LEFT\">");
             buf.append(escapeHtml(column.getShortTypeName().toLowerCase()));

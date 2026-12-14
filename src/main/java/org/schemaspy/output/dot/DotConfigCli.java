@@ -16,6 +16,16 @@ public class DotConfigCli implements DotConfig {
         descriptionKey = "font"
     )
     private String font = "Helvetica";
+    
+    @Parameter(
+        names = {
+            "-splines",
+            "schemaspy.splines"
+        },
+        descriptionKey = "splines"
+    )
+    private String splines = null;
+    
 
     @Parameter(
         names = {
@@ -71,6 +81,11 @@ public class DotConfigCli implements DotConfig {
         return fontSize;
     }
 
+    @Override
+    public String getSplines() {
+        return splines;
+    }
+    
     @Override
     public boolean isRankDirBugEnabled() {
         return rankDirBugEnabled;

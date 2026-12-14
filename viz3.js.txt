@@ -1,0 +1,12 @@
+cat <<'EOF' > ./viz-entry.mjs
+import * as VizModule from "@viz-js/viz";
+globalThis.Viz = VizModule;
+EOF
+
+npx esbuild ./viz-entry.mjs \
+  --bundle \
+  --format=iife \
+  --platform=browser \
+  --outfile=src/main/resources/viz3.js
+
+rm ./viz-entry.mjs

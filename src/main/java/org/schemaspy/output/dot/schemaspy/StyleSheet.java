@@ -82,11 +82,13 @@ public class StyleSheet {
 
     private void parseCss(String cssContent) {
         String cssNoComments = removeComments(cssContent);
+        cssNoComments = removeMediaQueries(cssNoComments);
 
         StringTokenizer tokenizer = new StringTokenizer(cssNoComments, "{}");
         String id = null;
         while (tokenizer.hasMoreTokens()) {
             String token = tokenizer.nextToken().trim();
+
             if (id == null) {
                 id = token.toLowerCase();
             } else {
@@ -109,6 +111,47 @@ public class StyleSheet {
 
         return data.toString();
     }
+    
+    private String removeMediaQueries(String css) {
+        StringBuilder data = new StringBuilder();
+        
+        int depth = 0;
+        boolean inMediaBlock = false;
+        
+        int i = 0;
+
+        while (i < css.length()) {
+	        if (!inMediaBlock && css.startsWith("@media", i)) {
+	            inMediaBlock = true;
+	            i += 6;
+	            continue;
+	        }
+
+            char c = css.charAt(i);
+
+            if (inMediaBlock) {
+                if (c == '{') {
+                    depth++;
+                } else if (c == '}') {
+                    depth--;
+                    if (depth == 0) {
+                        inMediaBlock = false;
+                        
+                        while (i + 1 < css.length() && (css.charAt(i + 1) == '\n' || css.charAt(i + 1) == '\r')) {
+                            i++;
+                        }
+                    }
+                }
+            } else {
+                data.append(c);
+            }
+
+            i++;
+        }
+
+        return data.toString();
+    }
+    
 
     private void bindAttribute(String id, Map<String, String> attribs) {
         if (".diagram".equals(id)) {

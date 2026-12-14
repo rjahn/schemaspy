@@ -226,12 +226,16 @@ Diagram related
     Change font size in large diagrams, defaults to 11
 [-rankdirbug]
     Switch diagram direction from 'top to bottom' to 'right to left'
+[-splines]
+    Splines diagram option: line, spline (default), polyline, ortho, curved, compound, none
 [-X excludeColumnRegex]
     Exclude column(s), regular expression to exclude column(s) from diagrams, defaults to nothing.
 [-x excludeIndirectColumnsRegex]
     Exclude column(s) from diagrams where column(s) aren't directly referenced by focal table, defaults to nothing.
 [-vizjs]
     Use embedded viz.js instead of Graphviz. Useful when graphviz isn't installed. Memory is set to 64 MB, if you receive ther error "Cannot enlarge memory arrays" please report this to us.
+[-viz3js]
+    Use embedded viz3.js instead of Graphviz. Useful when graphviz isn't installed.
 [-degree 1 or 2]
     Limit the degree of separation (1 shows less, 2 is default), 1 is a good option for large databases with lots of relationships.
 

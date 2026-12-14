@@ -23,12 +23,19 @@ import org.schemaspy.output.diagram.RenderException;
 import org.schemaspy.output.diagram.Renderer;
 import org.schemaspy.util.DefaultBufferedWriter;
 
+import org.apache.batik.transcoder.TranscoderInput;
+import org.apache.batik.transcoder.TranscoderOutput;
+import org.apache.batik.transcoder.image.PNGTranscoder;
+
 import javax.script.ScriptContext;
 import javax.script.ScriptEngine;
 import javax.script.ScriptEngineManager;
 import javax.script.ScriptException;
 import java.io.File;
+import java.io.StringReader;
 import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.FileOutputStream;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 
@@ -37,9 +44,17 @@ public class VizJSDot implements Renderer {
     private static final String ICON_SIZE = " , width: \"261px\" , height: \"261px\"";
     private static final int MB_64 = 1024 * 1024 * 64;
     protected ScriptEngine scriptEngine;
+    
+    private boolean createPng;
 
     public VizJSDot() {
-        try {
+    	this(true);
+    }
+    
+    public VizJSDot(boolean createPng) {
+    	this.createPng = createPng;
+
+    	try {
             InputStream vizJs = VizJSDot.class.getResourceAsStream("/viz.js");
             if (vizJs == null) {
                 throw new IllegalArgumentException("viz.js not found");
@@ -69,6 +84,29 @@ public class VizJSDot implements Renderer {
             try (Writer diagramWriter = new DefaultBufferedWriter(diagramFile)){
                 IOUtils.write(svg, diagramWriter);
             }
+            
+            if (createPng) {
+	            try {
+	                if (diagramFile.getName().endsWith(".svg")) {
+	                    PNGTranscoder transcoder = new PNGTranscoder();
+	            
+	                    try (OutputStream out = new FileOutputStream(diagramFile.getAbsolutePath().replace(".svg", ".png"))) {
+			        String sanitizedSvg = svg.replace("stroke=\"transparent\"", "stroke=\"none\"")
+	                                                 .replaceAll("stroke\\s*:\\s*transparent", "stroke:none");
+	
+	    		        TranscoderInput input = new TranscoderInput(new StringReader(sanitizedSvg));
+	                        input.setURI(diagramFile.toURI().toString());
+	
+	                        TranscoderOutput output = new TranscoderOutput(out);
+	                        transcoder.transcode(input, output);
+	                    }
+	                }
+	            }
+	            catch (Exception e) {
+	                e.printStackTrace();
+	            }
+            }
+            
             return "";
         } catch (Exception e) {
             throw new RenderException(e.getMessage());

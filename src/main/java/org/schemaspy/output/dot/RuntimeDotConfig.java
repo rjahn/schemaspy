@@ -26,6 +26,8 @@ import java.util.Collection;
 public interface RuntimeDotConfig {
     boolean isRankDirBugEnabled();
     String getFont();
+    String getSplines();
+    String getVersion();
     int getFontSize();
     int getTextWidth(String text);
     boolean useRelativeLinks();

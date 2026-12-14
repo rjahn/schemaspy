@@ -79,7 +79,7 @@ public class DotTableFormatter implements Relationships {
                 dot,
                 new DotConfigHeader(
                     runtimeDotConfig,
-                        true
+                        false
                 ),
                 new Concatenation(
                         new Degree(twoDegreesOfSeparation),

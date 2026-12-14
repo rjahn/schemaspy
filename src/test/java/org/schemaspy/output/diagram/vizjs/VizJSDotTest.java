@@ -36,7 +36,7 @@ class VizJSDotTest {
 
     private static Path input = Paths.get("src", "test", "resources", "vizjs");
 
-    private static VizJSDot javaDotViz = new VizJSDot();
+    private static VizJSDot javaDotViz = new VizJSDot(false);
 
     @TempDir
     private static Path tempDir;

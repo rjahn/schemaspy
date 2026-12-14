@@ -160,3 +160,47 @@ td.diagram  {
 .dataTables_filter .input-sm {
   padding-left: 13px;
 }
+
+.navbar-header {
+  padding: 15px;
+}
+
+.navbar-header .navbar-db {
+  font-weight: bold;
+  float: left;
+}
+
+.navbar-header .navbar-brand {
+  padding: 0;
+  height: auto;	
+}
+
+.navbar-header .navbar-brand.navbar-schema {
+  padding-left: 0;
+  padding-right: 0;
+  margin-left: 0;
+}
+
+.navbar-header .navbar-toggle {
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-right: 0	
+}
+
+@media (min-width: 1200px) {
+    .container {
+        width: fit-content;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        width: fit-content;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        width: fit-content;
+    }
+}

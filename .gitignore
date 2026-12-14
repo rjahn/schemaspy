@@ -4,6 +4,9 @@ schemaspy.iml
 .project
 .classpath
 .settings
+package.json
+package-lock.json
+/node_modules/
 /bin/
 schemaspy.properties
 bower_components/

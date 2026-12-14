@@ -104,7 +104,7 @@ public class DotSummaryFormatter {
         dot.println(
             new Digraph(
                     name,
-                    new DotConfigHeader(runtimeDotConfig, true),
+                    new DotConfigHeader(runtimeDotConfig, false),
                     elements.stream().toArray(Element[]::new)
             ).dot()
         );

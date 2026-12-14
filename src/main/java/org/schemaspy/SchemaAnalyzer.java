@@ -70,6 +70,7 @@ import org.schemaspy.output.diagram.Renderer;
 import org.schemaspy.output.diagram.SummaryDiagram;
 import org.schemaspy.output.diagram.TableDiagram;
 import org.schemaspy.output.diagram.graphviz.GraphvizDot;
+import org.schemaspy.output.diagram.viz3js.Viz3JSDot;
 import org.schemaspy.output.diagram.vizjs.VizJSDot;
 import org.schemaspy.output.dot.RuntimeDotConfig;
 import org.schemaspy.output.dot.schemaspy.DefaultFontConfig;
@@ -323,6 +324,7 @@ public class SchemaAnalyzer {
                     schema,
                     isOneOfMultipleSchemas,
                     commandLineArguments.useVizJS(),
+                    commandLineArguments.useViz3JS(),
                     progressListener,
                     outputDir,
                     db,
@@ -372,6 +374,7 @@ public class SchemaAnalyzer {
             String schema,
             boolean isOneOfMultipleSchemas,
             boolean useVizJS,
+            boolean useViz3JS,
             ProgressListener progressListener,
             File outputDir,
             Database db,
@@ -385,7 +388,7 @@ public class SchemaAnalyzer {
 
         new CopyFromUrl(layoutFolder.url(), outputDir, new NotHtml()).copy();
 
-        Renderer renderer = useVizJS ? new VizJSDot() : new GraphvizDot(commandLineArguments.getGraphVizConfig());
+        Renderer renderer = useViz3JS ? new Viz3JSDot() : useVizJS ? new VizJSDot() : new GraphvizDot(commandLineArguments.getGraphVizConfig());
         new InfoHtml(outputDir, renderer).write();
         progressListener.startCreatingSummaries();
 
@@ -412,6 +415,7 @@ public class SchemaAnalyzer {
                 commandLineArguments.getDotConfig()
             ),
             commandLineArguments.getDotConfig(),
+            commandLineArguments.useViz3JS() ? "viz3js" : (commandLineArguments.useVizJS() ? "vizjs" : "graphviz"),
             "svg".equalsIgnoreCase(renderer.format()),
             isOneOfMultipleSchemas
         );

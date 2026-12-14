@@ -231,6 +231,16 @@ public class CommandLineArguments {
 
     @Parameter(
         names = {
+            "-viz3js",
+            "schemaspy.viz3js"
+        },
+        descriptionKey = "viz3js",
+        required = false
+    )
+    private boolean useViz3JS = false;
+    
+    @Parameter(
+        names = {
             "-markdown", "--markdown",
             "schemaspy.markdown"
         },
@@ -578,6 +588,10 @@ public class CommandLineArguments {
         return useVizJS;
     }
 
+    public boolean useViz3JS() {
+        return useViz3JS;
+    }
+    
     public boolean isMarkdownEnabled() {
         return markdown;
     }

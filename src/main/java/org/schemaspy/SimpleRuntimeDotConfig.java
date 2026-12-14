@@ -18,16 +18,21 @@
  */
 package org.schemaspy;
 
+import java.util.Collection;
+
 import org.schemaspy.model.Table;
 import org.schemaspy.output.dot.DotConfig;
 import org.schemaspy.output.dot.RuntimeDotConfig;
 import org.schemaspy.output.dot.schemaspy.FontConfig;
 import org.schemaspy.output.dot.schemaspy.StyleSheet;
 
-import java.util.Collection;
-
 public class SimpleRuntimeDotConfig implements RuntimeDotConfig {
 
+	public static final String VERSION_GRAPHVIZ = "graphviz";
+	public static final String VERSION_VIZJS	= "vizjs";
+	public static final String VERSION_VIZ3JS 	= "viz3js";
+	
+	private final String version;
     private final FontConfig fontConfig;
     private final DotConfig dotConfig;
     private final boolean relativeLinks;
@@ -35,8 +40,13 @@ public class SimpleRuntimeDotConfig implements RuntimeDotConfig {
     private final StyleSheet styleSheet;
 
     public SimpleRuntimeDotConfig(FontConfig fontConfig, DotConfig dotConfig, boolean relativeLinks, boolean multiSchema) {
+    	this(fontConfig, dotConfig, null, relativeLinks, multiSchema);
+    }
+    
+    public SimpleRuntimeDotConfig(FontConfig fontConfig, DotConfig dotConfig, String version, boolean relativeLinks, boolean multiSchema) {
         this.fontConfig = fontConfig;
         this.dotConfig = dotConfig;
+        this.version = version != null ? version : VERSION_GRAPHVIZ;
         this.relativeLinks = relativeLinks;
         this.multiSchema = multiSchema;
         this.styleSheet = new StyleSheet(dotConfig.getTemplateDirectory(), dotConfig.getCss()).load();
@@ -50,6 +60,16 @@ public class SimpleRuntimeDotConfig implements RuntimeDotConfig {
     @Override
     public String getFont() {
         return fontConfig.name();
+    }
+
+    @Override
+    public String getSplines() {
+        return dotConfig.getSplines();
+    }
+
+    @Override
+    public String getVersion() {
+        return version;
     }
 
     @Override
